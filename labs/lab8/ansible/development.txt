@@ -1,0 +1,9 @@
+[controller]
+control ansible_connection=local ansible_python_interpreter="{{ ansible_playbook_python }}"
+
+[loadbalancer]
+lb01 ansible_host=20.215.70.82 ansible_user=azureuser
+
+[webserver]
+app01 ansible_host=74.248.20.125 ansible_user=azureuser
+app02 ansible_host=74.248.24.152 ansible_user=azureuser
