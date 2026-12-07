@@ -1,0 +1,12 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+write_files:
+  - path: /opt/web/index.html
+    content: |
+      <h1>Lab 7: VM deployed by Terraform</h1>
+      <p>Mykhailo Davydenko, IK-41</p>
+runcmd:
+  - systemctl enable --now docker
+  - docker run -d --name web --restart unless-stopped -p 80:80 -v /opt/web:/usr/share/nginx/html:ro nginx
